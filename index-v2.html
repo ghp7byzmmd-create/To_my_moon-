@@ -1,0 +1,103 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loly’s Sky 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Markazi+Text:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--sky:#101a3a;--deep:#070b1d;--moon:#fff1c9;--ink:#f4f0ff;--rose:#f2a7bd}
+*{box-sizing:inherit;margin:0;padding:0}html,body{height:100%;background:var(--deep)}
+body{color:var(--ink);font-family:'Markazi Text',serif;background:radial-gradient(circle at 50% 12%,#27366b,var(--sky) 40%,var(--deep));overflow:hidden}
+#sky{position:relative;height:100%;max-width:560px;margin:auto;direction:ltr}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--rose);outline-offset:4px;border-radius:50%}
+#moon{position:absolute;top:8%;left:calc(50% - 65px);width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffdf2,var(--moon) 55%,#e9d08f);box-shadow:0 0 40px 12px #ffeab099,0 0 110px 40px #ffeab044;transition:box-shadow 1.5s}
+#moon.ready{box-shadow:0 0 55px 22px #ffeab0dd,0 0 160px 80px #ffeab066}
+.s{position:absolute;width:64px;height:64px;font-size:40px;line-height:64px;opacity:.3;margin:-32px 0 0 -32px}
+.s.next{opacity:1;animation:p 1.4s ease-in-out infinite;text-shadow:0 0 18px var(--moon)}
+.s.done{opacity:1;text-shadow:0 0 10px var(--rose)}
+@keyframes p{50%{transform:scale(1.3)}}
+.dust{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;pointer-events:none}
+#guide{position:absolute;bottom:5%;inset-inline:20px;text-align:center;font:italic 500 23px 'Cormorant Garamond',serif}
+#musicBtn{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:10;width:40px;height:40px;border-radius:50%;border:1px solid #fff1c955;background:#141f45aa;font-size:18px;display:flex;align-items:center;justify-content:center}
+.ov{position:fixed;inset:0;display:none;background:#05081799;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:5}
+.ov.on{display:flex}
+.card{margin:auto;width:100%;max-width:520px;max-height:100%;overflow-y:auto;background:#141f45;border:1px solid #fff1c955;border-radius:22px;padding:26px 22px;text-align:center}
+h2{font:400 28px 'Aref Ruqaa',serif;color:var(--moon);margin-bottom:14px}
+.card p{font-size:23px;line-height:1.55;margin-bottom:14px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
+.btn{font:italic 500 21px 'Cormorant Garamond',serif;border:1px solid var(--rose);border-radius:30px;padding:8px 26px}
+.en{direction:ltr;font-family:'Cormorant Garamond',serif;font-style:italic}
+.fx{position:fixed;pointer-events:none;z-index:9;translate:-50% -50%}
+.ov.on{animation:fade .5s both}.ov.on .card{animation:bloom .7s cubic-bezier(.2,1.4,.4,1) both}
+#letter.on .card>*{animation:rise 1s both}
+#letter.on .card p:nth-of-type(1){animation-delay:.4s}
+#letter.on .card p:nth-of-type(2){animation-delay:.8s}
+#letter.on .card p:nth-of-type(3){animation-delay:1.2s}
+#letter.on .card p:nth-of-type(4){animation-delay:1.6s}
+#letter.on .card p:nth-of-type(5){animation-delay:2s}
+@keyframes fade{from{opacity:0}}@keyframes bloom{from{opacity:0;scale:.2;rotate:-6deg}}@keyframes rise{from{opacity:0;translate:0 18px}}
+@media(prefers-reduced-motion:reduce){.s.next,.ov.on,.ov.on .card,#letter.on .card>*{animation:none}.fx{display:none}}
+</style></head><body>
+<button id="musicBtn" aria-label="Toggle music">🔇</button>
+<audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+<main id="sky"><button id="moon" aria-label="The moon"></button>
+<div id="guide" class="en" aria-live="polite">Loly, this sky is yours.<br>Tap the glowing star.</div></main>
+<div class="ov" id="note"><div class="card" role="dialog"><h2 id="nt"></h2><p id="nx"></p><div class="actions"><button class="btn en close">Close</button></div></div></div>
+<div class="ov" id="letter"><div class="card" role="dialog">
+<h2 class="en">To my moon. 🌙</h2>
+<p>مش عارف أبدأ منين، ولا إذا كان فيه كلام في الدنيا يقدر يوصف مكانتك جوايا، بس يمكن أجمل حاجة في الحكاية كلها إني مهما حاولت أوصفك، هفضل حاسس إن الكلام أقل بكتير من اللي تستاهليه.</p>
+<p>عارفة يا قمري؟ فيه ناس بنقابلها وبتعدّي، وفيه ناس وجودها بيغيّر حاجات جوانا من غير ما تحس. ناس بتبقى ليها مكانة مختلفة، وتفاصيلها الصغيرة بتفضل عايشة جوانا حتى في أبسط لحظات يومنا. وإنتِ بالنسبالي من الناس دي.</p>
+<p>بحب تفاصيلك، ضحكتك، طريقتك، عفويتك، وحتى الحاجات الصغيرة اللي يمكن إنتِ نفسك مش واخدة بالك منها. بحب إنك إنتِ، من غير ما تحتاجي تعملي أي حاجة عشان تكوني مميزة في عيني.</p>
+<p>يمكن مش بعرف أوصفلك كل اللي جوايا، ويمكن ساعات الكلام ميكونش كفاية، بس عايزك تعرفي إن فيه حد بيتمنالك الخير من قلبه، وبيفرح لفرحتك، وبيطلب من ربنا يحفظ قلبك ويطمنه، حتى في الأوقات اللي مش بيكونش موجود فيها.</p>
+<p>ومع بداية سنة جديدة، نفسي تكون سنة حلوة عليكي بكل تفاصيلها. سنة تحققي فيها أحلامك، وتوصلي لكل حاجة نفسك فيها، وتضحكي فيها من قلبك، وربنا يعوضك عن أي لحظة صعبة بأيام أجمل منها بكتير.</p>
+<p>ونفسي تعرفي إن سعادتي مش مرتبطة بس بوجودك جنبي، أنا فعلًا بتمنى أشوفك سعيدة، ناجحة، ومبسوطة، حتى في الحاجات اللي ملهاش علاقة بيا.</p>
+<p>عارفة إيه أمنيتي للسنة الجديدة؟</p>
+<p>إني أفضل أدعي ربنا يكتبلي الخير، وإن كان لينا نصيب في بعض، يجمعنا في الوقت الصح وبالطريقة اللي ترضيه. نفسي ييجي يوم تكون فيه كل الدعوات دي حقيقة، وأبصلك وأنا مطمن إن ربنا اختارلنا الخير، وإن كل حاجة حلوة تمنيناها جت في وقتها.</p>
+<p>نفسي أكون الشخص اللي تلاقي عنده الأمان، اللي يفرح لنجاحك كأنه نجاحه، واللي يشجعك تحققي كل اللي بتحلمي بيه، واللي يصون قلبك ويقدّر وجودك، مش بالكلام بس، لكن بكل تصرفاته.</p>
+<p>مش عارف الأيام الجاية مخبية لنا إيه، ولا عارف السنة دي هتاخدنا لفين، بس عارف إن فيه أمنية جميلة هتفضل معايا، وهفضل أدعي بيها مهما عدّت الأيام.</p>
+<p>ويمكن أكتر حاجة نفسي أقولها لك إنك مش محتاجة تعملي أي حاجة عشان تكوني مميزة عندي. إنتِ كفاية بكونك إنتِ.</p>
+<p>وبالمناسبة، لو لسه بتسألي نفسك ليه القمر؟</p>
+<p>فيمكن عشان مهما كانت السما مليانة نجوم، فيه قمر واحد عيني بتدور عليه وسطهم كلهم.</p>
+<p>فيه قمر فوق، وفيه قمري أنا… وقمري أنا اسمه لولي.</p>
+<p>كل سنة وإنتِ طيبة يا حتة البسبوسة بتاعتي، ويا رب السنة دي تكون مليانة ضحك وراحة بال وحاجات حلوة تليق بقلبك.</p>
+<p>ولو كان ليا نصيب في أمنية واحدة من كل أمنياتي، فهتفضل هي إن ربنا يجمعني بيكي في الحلال، ويكتب لنا حكاية أجمل من كل اللي تخيلناه.</p>
+<p class="en">Happy New Year, my moon.</p>
+<p class="en">And if I get to make one wish for every year ahead, I hope it’s always that you’re happy, safe, and surrounded by all the love you deserve.</p>
+<p class="en">Hope you like it.❤️🌙</p>
+<div class="actions"><button class="btn en close">Close</button></div></div></div>
+<script>
+const $=i=>document.getElementById(i),sky=$('sky'),moon=$('moon'),guide=$('guide'),bg=$('bgMusic'),mb=$('musicBtn');
+const data=[
+['ضحكتك','عارفة إيه من الحاجات اللي بتخلّي الدنيا أخف؟ ضحكتك. يمكن إنتِ مش واخدة بالك، بس فيه حاجات صغيرة منك بتقدر تحسّن يوم كامل بالنسبالي.',20,40],
+['تفاصيلك','بحب التفاصيل اللي يمكن إنتِ تشوفيها عادية، طريقتك في الكلام، ضحكتك، عفويتك، وحتى الحاجات الصغيرة اللي بتميزك. يمكن عشان ببساطة كل حاجة فيكي ليها مكانة عندي.',76,44],
+['دعوة من قلبي','يارب السنة دي تكون مليانة خير ليكي، ويحققلك كل اللي نفسك فيه، ويبعد عن قلبك أي حزن، ويعوّضك عن كل لحظة صعبة بألف لحظة حلوة.',38,55],
+['أمنيتي','لو ليا أمنية أطلبها من السنة الجديدة، فهي إن ربنا يكتبلي نصيب في كل الأيام الحلوة اللي لسه جاية، وإن يجمعني بيكي في الوقت والطريقة اللي ترضيه.',80,66],
+['قمري أنا','يمكن في السما قمر واحد منور الدنيا، بس أنا بالنسبالي فيه قمر تاني، مختلف عن كل الأقمار، ومهما كان الليل طويل، هيفضل ليه مكانه الخاص في قلبي. وقمري ده اسمه لولي.',24,74]];
+let step=0;
+let muted=false;
+async function tryPlay(){
+  if(muted)return;
+  try{await bg.play();mb.textContent='♫'}catch(e){mb.textContent='🔇'}
+}
+tryPlay();
+document.addEventListener('pointerdown',function once(){
+  if(bg.paused&&!muted)tryPlay();
+  if(!bg.paused)document.removeEventListener('pointerdown',once);
+},{passive:true});
+mb.onclick=e=>{
+  e.stopPropagation();
+  if(bg.paused){muted=false;tryPlay()}
+  else{muted=true;bg.pause();mb.textContent='🔇'}
+};
+for(let i=0;i<90;i++){const d=document.createElement('i');d.className='dust';d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;opacity:${Math.random()*.8}`;sky.appendChild(d)}
+const stars=data.map((s,i)=>{const b=document.createElement('button');b.className='s'+(i?'':' next');b.textContent='⭐';b.setAttribute('aria-label','Star '+(i+1));b.style.left=s[2]+'%';b.style.top=s[3]+'%';sky.appendChild(b);
+b.onclick=()=>{if(i>step){guide.textContent='Follow the glowing star ✨';return}
+$('nt').textContent=s[0];$('nx').textContent=s[1];burst(b,22);b.animate([{scale:1,filter:'brightness(1)'},{scale:.25,offset:.4},{scale:2.2,filter:'brightness(2.2) drop-shadow(0 0 18px #fff1c9)',offset:.75},{scale:1,filter:'brightness(1)'}],{duration:1000,easing:'ease-in-out'});setTimeout(()=>$('note').classList.add('on'),900);
+if(i===step){step++;b.className='s done';if(stars[step])stars[step].classList.add('next')}};return b});
+moon.onclick=()=>{if(step<5){guide.textContent='Not yet, my moon. There’s still something waiting for you';return}if(busy)return;busy=true;moon.animate([{scale:1},{scale:1.5,offset:.6},{scale:1.3}],1700);[0,350,700].forEach(d=>ring(d));[300,800,1200].forEach(d=>setTimeout(()=>burst(moon,28),d));setTimeout(()=>{busy=false;$('letter').classList.add('on');$('letter').firstChild.scrollTop=0},1900)};
+let busy=false;
+function spot(el){const r=el.getBoundingClientRect(),d=document.createElement('span');d.className='fx';d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height/2+'px';document.body.appendChild(d);return d}
+function burst(el,q){for(let i=0;i<q;i++){const d=spot(el),a=Math.random()*6.28,r=60+Math.random()*150;d.textContent=['✨','🤍','🌙','✨'][i%4];d.style.fontSize=12+Math.random()*18+'px';d.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+40}px) rotate(${a}rad)`,opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.1,.8,.3,1)',fill:'forwards'}).onfinish=()=>d.remove()}}
+function ring(wait){const d=spot(moon);d.style.cssText+=';width:130px;height:130px;border-radius:50%;border:2px solid #fff1c9';d.animate([{scale:1,opacity:.9},{scale:7,opacity:0}],{duration:1400,delay:wait,fill:'both'}).onfinish=()=>d.remove()}
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>{b.closest('.ov').classList.remove('on');
+if(step===5){moon.classList.add('ready');guide.textContent='Now tap the moon. It has something to tell you 🌙'}else if(step)guide.textContent=['A little more of my heart is waiting ✨','Keep going, my moon 🌙','Almost there..','Last one!'][step-1]});
+</script></body></html>
